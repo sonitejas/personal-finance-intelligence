@@ -1,0 +1,93 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String        @id @default(cuid())
+  email         String        @unique
+  name          String?
+  transactions  Transaction[]
+  categories    Category[]
+  rules         CategorizationRule[]
+  uploads       Upload[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Transaction {
+  id                   String   @id @default(cuid())
+
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id])
+
+  amount               Decimal
+  merchant             String
+  normalizedMerchant   String?
+
+  categoryId           String?
+  category             Category? @relation(fields: [categoryId], references: [id])
+
+  transactionDate      DateTime
+  sourceType           String
+
+  rawText              String?
+
+  currency             String   @default("INR")
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Category {
+  id            String        @id @default(cuid())
+
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id])
+
+  name          String
+  icon          String?
+  color         String?
+
+  isSystem      Boolean       @default(false)
+
+  transactions  Transaction[]
+  rules         CategorizationRule[]
+
+  createdAt     DateTime      @default(now())
+}
+
+model CategorizationRule {
+  id                String    @id @default(cuid())
+
+  userId            String
+  user              User      @relation(fields: [userId], references: [id])
+
+  merchantPattern   String
+
+  categoryId        String
+  category          Category  @relation(fields: [categoryId], references: [id])
+
+  confidence        Float?
+
+  createdAt         DateTime @default(now())
+}
+
+model Upload {
+  id            String   @id @default(cuid())
+
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+
+  fileName      String
+  storageKey    String
+
+  status        String
+
+  createdAt     DateTime @default(now())
+}
