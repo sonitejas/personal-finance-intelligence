@@ -1,20 +1,28 @@
+import { cn } from '@/lib/utils'
+import type { Category } from '@/lib/types'
+
 interface Props {
-  category: string
+  category: Pick<Category, 'name' | 'color'>
+  className?: string
 }
 
-const styles: Record<string, string> = {
-  Food: 'bg-orange-100 text-orange-700',
-  Travel: 'bg-blue-100 text-blue-700',
-  Grocery: 'bg-green-100 text-green-700',
-  Investment: 'bg-purple-100 text-purple-700',
-}
-
-export function CategoryBadge({ category }: Props) {
+export function CategoryBadge({ category, className }: Props) {
   return (
-    <div
-      className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ${styles[category] || 'bg-muted text-foreground'}`}
+    <span
+      className={cn(
+        'inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium',
+        className,
+      )}
+      style={
+        category.color
+          ? {
+              backgroundColor: `${category.color}20`,
+              color: category.color,
+            }
+          : undefined
+      }
     >
-      {category}
-    </div>
+      {category.name}
+    </span>
   )
 }

@@ -1,11 +1,10 @@
 import { AppShell } from '@/components/layout/app-shell'
+import { DashboardPage } from '@/components/dashboard/dashboard-page'
 
-export default function DashboardPage() {
+export default function Page() {
   return (
     <AppShell>
-      <div>
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-      </div>
+      <DashboardPage />
     </AppShell>
   )
 }
